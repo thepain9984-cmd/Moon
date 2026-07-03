@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Happy Birthday, Yashi 🌙</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sky-deep:#0A0F2C;
+    --sky-mid:#202B5E;
+    --moon-glow:#EAF0FF;
+    --moon-core:#FFFBEA;
+    --flame:#FFB238;
+    --flame-light:#FFE3A0;
+    --rose:#7A2048;
+    --rose-light:#a8447a;
+    --gold:#c79a3d;
+    --gold-light:#e0c583;
+    --teal:#1f4a3a;
+    --teal-light:#2e6e56;
+    --cream:#F6F1E4;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{width:100%;height:100%;background:var(--sky-deep);font-family:'Quicksand',sans-serif;-webkit-font-smoothing:antialiased;}
+  body{overflow:hidden;}
+
+  #scene{position:relative;width:100vw;height:100vh;height:100dvh;overflow:hidden;
+    background:linear-gradient(to bottom, var(--sky-deep) 0%, var(--sky-mid) 55%, #34407a 80%, #4b5896 100%);
+  }
+
+  /* ---------- moon ---------- */
+  #moon-halo{position:absolute;top:8%;right:10%;width:260px;height:260px;border-radius:50%;
+    background:radial-gradient(circle, rgba(234,240,255,0.35) 0%, rgba(234,240,255,0.12) 45%, transparent 72%);
+    filter:blur(3px);animation:haloPulse 6s ease-in-out infinite;z-index:1;}
+  #moon{position:absolute;top:10%;right:13%;width:86px;height:86px;border-radius:50%;
+    background:radial-gradient(circle at 35% 32%, var(--moon-core), #E8DFC2 60%, #d8cfae 100%);
+    box-shadow:0 0 40px 10px rgba(255,251,234,0.5), 0 0 90px 30px rgba(234,240,255,0.22);
+    opacity:0;animation:fadeIn 2s ease forwards 0.3s;z-index:2;overflow:hidden;}
+  #moon::before,#moon::after{content:'';position:absolute;border-radius:50%;background:rgba(120,110,80,0.15);}
+  #moon::before{width:18px;height:18px;top:18px;left:14px;}
+  #moon::after{width:11px;height:11px;top:46px;left:46px;}
+
+  /* ---------- stars & fireflies ---------- */
+  #stars-container{position:absolute;inset:0;z-index:2;}
+  .star{position:absolute;background:var(--cream);border-radius:50%;opacity:0;
+    animation:twinkle var(--dur,3s) ease-in-out infinite;animation-delay:var(--delay,0s);}
+  #fireflies-container{position:absolute;inset:0;z-index:3;}
+  .firefly{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--flame-light);
+    box-shadow:0 0 7px 2px var(--flame-light);opacity:0.7;animation:drift var(--ddur,10s) ease-in-out infinite;}
+
+  /* ---------- hills ---------- */
+  #hills-back{position:absolute;bottom:0;left:0;width:100%;height:20%;background:#141b3d;z-index:4;
+    clip-path:polygon(0 60%,12% 40%,28% 55%,45% 30%,60% 50%,78% 25%,100% 45%,100% 100%,0 100%);}
+  #hills-front{position:absolute;bottom:0;left:0;width:100%;height:14%;background:#0a0e24;z-index:5;
+    clip-path:polygon(0 50%,15% 65%,30% 35%,50% 60%,68% 30%,85% 55%,100% 35%,100% 100%,0 100%);}
+
+  /* ---------- banner ---------- */
+  #banner{position:absolute;top:6%;left:50%;transform:translate(-50%,-16px);text-align:center;opacity:0;
+    width:92%;z-index:9;animation:fadeInDown 1.4s ease forwards 1s;}
+  #banner h1{font-family:'Allura',cursive;font-size:clamp(2.4rem,9vw,4.4rem);color:var(--cream);
+    text-shadow:0 0 24px rgba(255,251,234,0.45);line-height:1;}
+  #banner p{font-family:'Quicksand',sans-serif;letter-spacing:0.18em;font-size:0.72rem;text-transform:uppercase;
+    color:var(--flame-light);margin-top:8px;opacity:0.9;}
+
+  /* ---------- balloons ---------- */
+  #balloons-container{position:absolute;inset:0;z-index:6;pointer-events:none;}
+  .balloon{position:absolute;bottom:-14%;width:44px;height:56px;border-radius:50%/58% 58% 42% 42%;
+    animation:floatUp var(--fdur,14s) ease-in infinite;animation-delay:var(--fdelay,0s);}
+  .balloon::after{content:'';position:absolute;left:50%;bottom:-36px;width:1px;height:36px;
+    background:rgba(246,241,228,0.4);transform:translateX(-50%);}
+
+  /* ---------- candle character ---------- */
+  #ground-glow{position:absolute;bottom:14%;left:50%;transform:translateX(-50%);width:210px;height:70px;
+    border-radius:50%;background:radial-gradient(ellipse, rgba(255,178,56,0.35), transparent 70%);
+    filter:blur(6px);opacity:0;z-index:6;animation:fadeIn 1.6s ease forwards 2.6s;}
+
+  #candle{position:absolute;bottom:15%;left:50%;width:64px;opacity:0;z-index:7;
+    transform:translate(-50%,20px);animation:riseIn 1s cubic-bezier(.2,.9,.3,1.2) forwards 2.2s;}
+  .flame{width:18px;height:26px;margin:0 auto;border-radius:50% 50% 50% 0;
+    background:radial-gradient(circle at 40% 30%, var(--flame-light), var(--flame) 55%, #d9670f 100%);
+    transform:rotate(-45deg);box-shadow:0 0 20px 6px rgba(255,178,56,0.55);
+    animation:flicker 2.3s ease-in-out infinite;}
+  .wick{width:3px;height:7px;background:#3a2a1a;margin:0 auto;}
+  .candle-body{width:56px;height:92px;margin:0 auto;border-radius:9px 9px 5px 5px;
+    background:linear-gradient(180deg, #FFF3D6, #F0D6A0);position:relative;
+    box-shadow:inset -6px 0 10px rgba(0,0,0,0.08);}
+  .candle-face{position:absolute;top:26px;left:0;width:100%;text-align:center;}
+  .eyes{display:flex;justify-content:center;gap:13px;}
+  .eye{width:5px;height:5px;border-radius:50%;background:#3a2a1a;display:inline-block;}
+  .smile{width:15px;height:7px;border-bottom:2px solid #3a2a1a;border-radius:0 0 10px 10px;margin:6px auto 0;}
+  .bowtie{width:20px;height:11px;margin:5px auto 0;background:var(--rose);
+    clip-path:polygon(0 0,45% 50%,0 100%,100% 100%,55% 50%,100% 0);}
+  .candle-name{text-align:center;margin-top:6px;font-family:'Quicksand',sans-serif;font-size:0.65rem;
+    letter-spacing:0.14em;text-transform:uppercase;color:var(--flame-light);opacity:0.8;}
+
+  /* ---------- speech bubble ---------- */
+  #bubble{position:absolute;bottom:35%;left:50%;transform:translateX(-50%) scale(0.9);
+    width:min(80vw,360px);max-height:60vh;background:rgba(246,241,228,0.97);border-radius:20px;padding:16px 20px;
+    opacity:0;z-index:8;box-shadow:0 12px 40px rgba(0,0,0,0.35);
+    display:flex;flex-direction:column;
+    animation:bubbleIn 0.8s ease forwards 3.1s;}
+  #bubble::after{content:'';position:absolute;bottom:-13px;left:50%;transform:translateX(-50%);
+    border-width:13px 10px 0;border-style:solid;border-color:rgba(246,241,228,0.97) transparent transparent;}
+
+  /* ---------- chat with Candle ---------- */
+  #chat-log{display:flex;flex-direction:column;gap:8px;max-height:36vh;overflow-y:auto;}
+  .chat-msg{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:1.02rem;line-height:1.5;
+    padding:9px 14px;border-radius:15px;max-width:86%;white-space:pre-wrap;word-wrap:break-word;}
+  .chat-msg.user{align-self:flex-end;background:var(--rose);color:var(--cream);border-bottom-right-radius:4px;
+    font-family:'Quicksand',sans-serif;font-size:0.9rem;}
+  .chat-msg.candle{align-self:flex-start;background:#efe6d0;color:#2a2440;border-bottom-left-radius:4px;}
+  #chat-typing{display:none;font-family:'Quicksand',sans-serif;font-style:italic;font-size:0.78rem;
+    color:#7a7060;margin-top:6px;}
+  #chat-form{display:none;gap:8px;margin-top:12px;}
+  #chat-input{flex:1;min-width:0;font-family:'Quicksand',sans-serif;font-size:0.88rem;color:#2a2440;
+    background:#fff;border:1px solid rgba(122,32,72,0.22);border-radius:18px;padding:9px 14px;outline:none;}
+  #chat-input:focus{border-color:var(--rose);}
+  #chat-send{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;
+    background:var(--rose);color:var(--cream);font-size:1rem;line-height:1;display:flex;
+    align-items:center;justify-content:center;}
+  #chat-send:active{transform:scale(0.94);}
+  #chat-action{display:none;width:100%;margin-top:12px;font-family:'Quicksand',sans-serif;font-weight:600;
+    font-size:0.9rem;background:var(--rose);color:var(--cream);border:none;padding:11px 16px;
+    border-radius:20px;cursor:pointer;}
+  #chat-action:active{transform:scale(0.97);}
+
+  #confetti{position:absolute;inset:0;width:100%;height:100%;z-index:15;pointer-events:none;}
+
+  /* ---------- keyframes ---------- */
+  @keyframes fadeIn{to{opacity:1;}}
+  @keyframes fadeInDown{to{opacity:1;transform:translate(-50%,0);}}
+  @keyframes twinkle{0%,100%{opacity:0.2;}50%{opacity:1;}}
+  @keyframes flicker{
+    0%,100%{transform:rotate(-45deg) scale(1,1);}
+    25%{transform:rotate(-41deg) scale(1.06,0.94);}
+    50%{transform:rotate(-49deg) scale(0.94,1.06);}
+    75%{transform:rotate(-44deg) scale(1.03,0.97);}
+  }
+  @keyframes riseIn{to{opacity:1;transform:translate(-50%,0);}}
+  @keyframes bubbleIn{to{opacity:1;transform:translateX(-50%) scale(1);}}
+  @keyframes floatUp{
+    0%{bottom:-14%;opacity:0;}
+    10%{opacity:0.9;}
+    88%{opacity:0.85;}
+    100%{bottom:104%;opacity:0;}
+  }
+  @keyframes drift{
+    0%{transform:translate(0,0);opacity:0.3;}
+    25%{transform:translate(18px,-14px);opacity:0.9;}
+    50%{transform:translate(-10px,-28px);opacity:0.4;}
+    75%{transform:translate(14px,-8px);opacity:0.9;}
+    100%{transform:translate(0,0);opacity:0.3;}
+  }
+  @keyframes haloPulse{0%,100%{transform:scale(1);opacity:1;}50%{transform:scale(1.08);opacity:0.85;}}
+
+  @media (max-width:420px){
+    #candle{transform:translate(-50%,20px) scale(0.85);}
+    #bubble{bottom:33%;padding:14px 16px;max-height:56vh;}
+    #chat-log{max-height:30vh;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;}
+  }
+</style>
+</head>
+<body>
+  <noscript>Please enable JavaScript to see this birthday surprise for Yashi 🎂</noscript>
+  <div id="scene">
+    <div id="moon-halo"></div>
+    <div id="moon"></div>
+    <div id="stars-container"></div>
+    <div id="fireflies-container"></div>
+    <div id="hills-back"></div>
+    <div id="hills-front"></div>
+
+    <div id="banner">
+      <h1>Happy Birthday, Yashi</h1>
+      <p>tumhare liye, aaj raat ✨</p>
+    </div>
+
+    <div id="balloons-container"></div>
+    <canvas id="confetti"></canvas>
+
+    <div id="ground-glow"></div>
+    <div id="candle">
+      <div class="flame"></div>
+      <div class="wick"></div>
+      <div class="candle-body">
+        <div class="candle-face">
+          <div class="eyes"><span class="eye"></span><span class="eye"></span></div>
+          <div class="smile"></div>
+        </div>
+        <div class="bowtie"></div>
+      </div>
+      <div class="candle-name">Candle</div>
+    </div>
+
+    <div id="bubble">
+      <div id="chat-log"></div>
+      <p id="chat-typing">Candle type kar raha hai...</p>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="Yashi, kuch likho..." autocomplete="off" />
+        <button id="chat-send" type="submit">➤</button>
+      </form>
+      <button id="chat-action" type="button"></button>
+    </div>
+  </div>
+
+<script>
+/* ================================================================
+   ✍️  APNE MANUAL MESSAGES YAHAN LIKHO / EDIT KARO
+   Ye poori conversation ab AI se nahi, in fixed messages se chalti hai.
+   Jahan bhi text change karna ho, bas neeche wali strings edit kar do.
+   ================================================================ */
+
+// 1) Candle ka sabse pehla message (jab page khulti hai)
+const INTRO_MESSAGE = "Hiii, my love...";
+
+// 2) Yashi ke pehle reply ke baad Candle do messages bhejta hai (ek ke baad ek)
+const REPLY_PART_1 = "You know, today is such a special day for me — because today's the day the person I love was born.";
+const REPLY_PART_2 = "Happy birthday, my love! And thank you for coming into this world 🙂‍↕️ and becoming my whole world... I have something to say — do you wanna hear it?";
+
+// 3) "🎧 Listen" button dabane par ye special message type hoga.
+//    👇👇 YAHI PE APNA PERSONAL / SPECIAL MESSAGE LIKHO 👇👇
+const SPECIAL_MESSAGE = " ✍️ hi my love ( kuch kehna tha apse )... [ Remember ? that one ' kuch kehna tha apse '😉].... 🫠 Ik things aren't going well.. my own mind is trying to kill me 🙂‍↕️ but thanks for saving me from dark 🙂‍↕️ thxx for always understanding me everytime...( mujhe pta h ki ye 'thxx' kabhi barabri nhi krsakta us pyar ki jo apke andr h mere liye jisne mujhe humesha bachaya h khone/ bhatakne se 🙂‍↕️) maybe our words ain't enough to make you understand how much we love each other but our love is more then enough 🙂‍↕️ to make you understand how much we love each other.... and Happy birthday my Moon 🎂🫶 and always remember..... 'Every birthday candle carries a wish, but mine was answered the day you were born.'";
+
+/* ---------------- scene generation ---------------- */
+function createStars(count){
+  const el = document.getElementById('stars-container');
+  const frag = document.createDocumentFragment();
+  for(let i=0;i<count;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    const size = (Math.random()*2+1).toFixed(1);
+    s.style.width = s.style.height = size+'px';
+    s.style.left = (Math.random()*100).toFixed(1)+'%';
+    s.style.top = (Math.random()*62).toFixed(1)+'%';
+    s.style.setProperty('--dur',(2+Math.random()*3).toFixed(1)+'s');
+    s.style.setProperty('--delay',(Math.random()*5).toFixed(1)+'s');
+    frag.appendChild(s);
+  }
+  el.appendChild(frag);
+}
+
+function createFireflies(count){
+  const el = document.getElementById('fireflies-container');
+  const frag = document.createDocumentFragment();
+  for(let i=0;i<count;i++){
+    const f = document.createElement('div');
+    f.className='firefly';
+    f.style.left = (Math.random()*88+6).toFixed(1)+'%';
+    f.style.top = (38+Math.random()*40).toFixed(1)+'%';
+    f.style.setProperty('--ddur',(8+Math.random()*6).toFixed(1)+'s');
+    f.style.animationDelay = (Math.random()*5).toFixed(1)+'s';
+    frag.appendChild(f);
+  }
+  el.appendChild(frag);
+}
+
+function createBalloons(){
+  const el = document.getElementById('balloons-container');
+  const palette = [
+    ['#7A2048','#a8447a'],
+    ['#8a6a1f','#c79a3d'],
+    ['#1f4a3a','#2e6e56'],
+    ['#5a2a6e','#8a4fa8']
+  ];
+  const spots = [
+    {left:5,  delay:0},
+    {left:14, delay:2.5},
+    {left:86, delay:1.2},
+    {left:94, delay:3.6}
+  ];
+  spots.forEach((spot,i)=>{
+    const b = document.createElement('div');
+    b.className='balloon';
+    const [dark,light] = palette[i % palette.length];
+    b.style.left = spot.left+'%';
+    b.style.background = `radial-gradient(circle at 35% 28%, ${light}, ${dark})`;
+    b.style.setProperty('--fdur',(13+Math.random()*5).toFixed(1)+'s');
+    b.style.setProperty('--fdelay',spot.delay+'s');
+    el.appendChild(b);
+  });
+}
+
+/* ---------------- confetti burst ---------------- */
+function burstConfetti(){
+  const canvas = document.getElementById('confetti');
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = window.innerWidth*dpr;
+  canvas.height = window.innerHeight*dpr;
+  canvas.style.width = window.innerWidth+'px';
+  canvas.style.height = window.innerHeight+'px';
+  const ctx = canvas.getContext('2d');
+  ctx.scale(dpr,dpr);
+  const colors = ['#FFB238','#F6F1E4','#a8447a','#c79a3d','#EAF0FF'];
+  const originX = window.innerWidth/2, originY = window.innerHeight*0.62;
+  const particles = [];
+  for(let i=0;i<70;i++){
+    particles.push({
+      x:originX, y:originY,
+      vx:(Math.random()-0.5)*7,
+      vy:-Math.random()*7-2,
+      size:Math.random()*5+3,
+      color:colors[Math.floor(Math.random()*colors.length)],
+      rot:Math.random()*360,
+      vrot:(Math.random()-0.5)*10,
+      life:100
+    });
+  }
+  function frame(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    let alive=false;
+    particles.forEach(p=>{
+      if(p.life<=0) return;
+      alive=true;
+      p.x+=p.vx; p.y+=p.vy; p.vy+=0.25; p.rot+=p.vrot; p.life-=1.6;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.globalAlpha = Math.max(p.life/100,0);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size);
+      ctx.restore();
+    });
+    if(alive) requestAnimationFrame(frame);
+    else ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+  }
+  frame();
+}
+
+/* ---------------- typewriter ---------------- */
+function typeWriter(text, el, speed){
+  speed = speed || 30;
+  let i = 0;
+  el.textContent = '';
+  return new Promise(resolve=>{
+    (function step(){
+      if(i < text.length){
+        el.textContent += text.charAt(i);
+        i++;
+        setTimeout(step, speed);
+      } else {
+        resolve();
+      }
+    })();
+  });
+}
+
+/* ---------------- typing a new chat bubble ---------------- */
+function typeIntoBubble(text, who, speed){
+  const log = document.getElementById('chat-log');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+  return typeWriter(text, div, speed).then(() => {
+    log.scrollTop = log.scrollHeight;
+  });
+}
+
+function appendChatMsg(text, who){
+  const log = document.getElementById('chat-log');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + who;
+  div.textContent = text;
+  log.appendChild(div);
+  log.scrollTop = log.scrollHeight;
+}
+
+/* ---------------- main sequence (fully scripted, no AI) ---------------- */
+window.addEventListener('DOMContentLoaded', () => {
+  createStars(70);
+  createFireflies(10);
+  createBalloons();
+
+  const chatForm   = document.getElementById('chat-form');
+  const chatInput  = document.getElementById('chat-input');
+  const chatTyping = document.getElementById('chat-typing');
+  const chatAction = document.getElementById('chat-action');
+
+  const pause = (ms) => new Promise(r => setTimeout(r, ms));
+
+  async function showTyping(ms){
+    chatTyping.style.display = 'block';
+    await pause(ms);
+    chatTyping.style.display = 'none';
+  }
+
+  // Step 1: Candle's opening line, then Yashi gets a box to reply in.
+  async function step1_intro(){
+    await typeIntoBubble(INTRO_MESSAGE, 'candle', 30);
+    chatForm.style.display = 'flex';
+  }
+
+  // Step 2: Yashi sends her first reply -> Candle sends two messages back.
+  chatForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = chatInput.value.trim();
+    if(!text) return;
+
+    chatInput.value = '';
+    chatForm.style.display = 'none';
+    appendChatMsg(text, 'user');
+
+    await showTyping(1100);
+    await typeIntoBubble(REPLY_PART_1, 'candle', 30);
+    await pause(500);
+
+    await showTyping(900);
+    await typeIntoBubble(REPLY_PART_2, 'candle', 30);
+    burstConfetti();
+
+    chatAction.textContent = '🎧 Listen';
+    chatAction.style.display = 'block';
+  });
+
+  // Step 3: Yashi taps "Listen" -> the special message types out.
+  chatAction.addEventListener('click', async () => {
+    chatAction.style.display = 'none';
+    await showTyping(1200);
+    await typeIntoBubble(SPECIAL_MESSAGE, 'candle', 30);
+  }, { once:true });
+
+  setTimeout(step1_intro, 3200);
+});
+
+</script>
+</body>
+  </html>
